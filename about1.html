@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Iso-Collection</title>
+  <link rel="website icon" type="png"
+  href="logo1.png">
+   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+  <style>
+    /* Reset some default styles for better cross-browser consistency */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      line-height: 1.5;
+      color: #222;
+      background-color: #fff;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+h1{
+  color: #fff;
+}
+/* Hamburger styles */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+.hamburger span {
+  display: block;
+  width: 28px;
+  height: 4px;
+  background: #fff;
+  border-radius: 2px;
+  transition: 0.3s;
+}
+  /* Navigation */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 1.5rem 3rem;
+    align-items: center;
+    background: rgb(0, 0, 0);
+    height: 70px;
+  }
+  
+  .logo {
+    font-weight: 900;
+    font-size: 2rem;
+  }
+  .animate-logo {
+   animation: tada 1s;
+  }
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      background: rgba(0,0,0,0.95);
+      position: absolute;
+      top: 70px;
+      right: 0;
+      width: 200px;
+      padding: 2rem 1rem;
+      border-radius: 0 0 0 12px;
+      z-index: 1000;
+      text-align: right;
+    }
+    .nav-links.active {
+      display: flex;
+    }
+    .hamburger {
+      display: flex;
+    }
+  }
+  .nav-links li a {
+    list-style: none;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 600;
+  }
+  .nav-links li a:hover {
+    color: #f8c200; /* Highlight color */
+  }
+    /* Main container */
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 30px 20px;
+    }
+    /* About section with image and text side by side */
+    .about-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+    .about-text {
+      flex: 1 1 300px;
+      min-width: 280px;
+    }
+    .about-text h2 {
+      margin-bottom: 14px;
+      font-weight: 700;
+      font-size: 2rem;
+      color: #000;
+    }
+    .about-text p {
+      margin-bottom: 14px;
+      color: #3c3c3c;
+      font-size: 1rem;
+      max-width: 600px;
+    }
+    .about-image {
+      flex: 1 1 320px;
+      min-width: 280px;
+      max-width: 400px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      background-color: #ddd;
+    }
+    .about-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+    /* Section separator */
+    .section-divider {
+      border-top: 1px solid #ddd;
+      margin: 40px 0;
+    }
+    /* Mission & Values Section */
+    .mission-section {
+      background-color: #f2f5f9;
+      padding: 40px 20px 50px;
+      text-align: center;
+      color: #222;
+    }
+    .mission-section h2 {
+      font-weight: 700;
+      font-size: 1.8rem;
+      margin-bottom: 14px;
+    }
+    .mission-section p.description {
+      max-width: 500px;
+      margin: 0 auto 40px;
+      color: #4a4a4a;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+    .values-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .value-box {
+      flex: 1 1 220px;
+      max-width: 280px;
+      text-align: center;
+      color: #222;
+      font-size: 0.9rem;
+    }
+    .value-icon-wrapper {
+      background-color: #f8c200;
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .value-icon {
+      stroke: black;
+      stroke-width: 2;
+      fill: transparent;
+      width: 24px;
+      height: 24px;
+    }
+    .value-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+    .value-text {
+      color: #444;
+      font-size: 0.9rem;
+      line-height: 1.3;
+    }
+    /* Crafting Process Section */
+    .crafting-section {
+      padding: 0px 90px;
+      max-width: 960px;
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+    .crafting-section h2 {
+      font-weight: 700;
+      font-size: 1.8rem;
+      margin-bottom: 14px;
+    }
+    .crafting-section p.description {
+      color: #333;
+      max-width: 480px;
+      margin: 0 auto 40px;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    .steps-container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+    .step-box {
+      flex: 1 1 180px;
+      max-width: 200px;
+      text-align: center;
+    }
+    .step-number {
+      background-color: #000;
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      margin: 0 auto 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .step-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+    .step-text {
+      color: #555;
+      font-size: 0.9rem;
+      line-height: 1.3;
+    }
+    /* Responsive for smaller screens */
+    @media (max-width: 700px) {
+      .about-section {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .about-image, .about-text {
+        max-width: 100%;
+      }
+      .values-container {
+        flex-direction: column;
+        gap: 30px;
+      }
+      .steps-container {
+        flex-direction: column;
+        gap: 25px;
+      }
+    }
+    /* Footer styles */
+    .site-footer {
+      background: #070707;
+      color: #fff;
+      padding: 3rem 2rem 1rem 2rem;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .footer-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      max-width: 1200px;
+      margin: 0 auto 1.5rem auto;
+      gap: 2rem;
+    }
+
+    .footer-col {
+      flex: 1 1 250px;
+      min-width: 220px;
+    }
+
+    .footer-logo {
+      width: 48px;
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand p {
+      color: #d1d1d1;
+    }
+
+    .footer-contact h4,
+    .footer-social h4 {
+      color: #ffd600;
+      margin-bottom: 0.7rem;
+      font-weight: 700;
+    }
+
+    .footer-contact p,
+    .footer-social p {
+      margin: 0.3rem 0;
+    }
+
+    .footer-contact a,
+    .footer-social a {
+      color: #ffd600;
+      text-decoration: none;
+      transition: text-decoration 0.2s;
+    }
+
+    .footer-contact a:hover,
+    .footer-social a:hover {
+      text-decoration: underline;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #222;
+      margin: 1.5rem 0 1rem 0;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      color: #bdbdbd;
+      font-size: 0.95rem;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 1rem 0;
+      font-size: 1.1rem;
+    }
+    .contact-item i {
+      margin-right: 10px;
+      color: #bfa75c;
+      font-size: 1.3rem;
+      min-width: 25px;
+    }
+    @media (max-width: 900px) {
+      .footer-main {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1.2rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      .footer-col {
+        min-width: 0;
+        margin-bottom: 0.5rem;
+        width: 100%;
+        max-width: 100%;
+      }
+      .footer-logo {
+        margin-left: auto;
+        margin-right: auto;
+        display: block;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar" >
+    <h1 class="logo">Iso-Collection</h1>
+    <ul class="nav-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="collections.html">Collections</a></li>
+      <li><a href="about1.html">About</a></li>
+      <li><a href="contact1.html">Contact</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Open navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <main>
+    <!-- About ISO Collection Section -->
+    <section class="about-section" aria-labelledby="about-section-title">
+      <div class="about-text">
+        <h2 id="about-section-title">About Iso-Collection</h2>
+        <p>Founded on the principles of excellence, craftsmanship, and style, Iso-Collection represents the pinnacle of fashion design and tailoring services.</p>
+        <p>Our journey began with a simple vision: to create clothing that not only looks exceptional but also tells a story of heritage, quality, and individual expression.</p>
+      </div>
+      <div class="about-image">
+        <img src="DSC08855.JPG" alt="Man wearing an elegant black outfit with bright green and yellow patterned designs, sitting relaxed with his arm resting on a couch" onerror="this.style.display='none'" />
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Mission & Values Section -->
+    <section class="mission-section" aria-labelledby="mission-section-title">
+      <h2 id="mission-section-title">Our Mission & Values</h2>
+      <p class="description">We believe that great fashion is more than just clothing it's an expression of identity, culture, and personal style.</p>
+      <div class="values-container">
+        <div class="value-box" role="region" aria-labelledby="quality-title" tabindex="0">
+          <div class="value-icon-wrapper" aria-hidden="true">
+            <!-- Check icon -->
+            <svg class="value-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" stroke="none"/>
+              <polyline points="6 12 10 16 18 8" />
+            </svg>
+          </div>
+          <div id="quality-title" class="value-title">Quality</div>
+          <p class="value-text">Every piece is crafted with meticulous attention to detail, using only the finest materials and time-tested techniques.</p>
+        </div>
+
+        <div class="value-box" role="region" aria-labelledby="heritage-title" tabindex="0">
+          <div class="value-icon-wrapper" aria-hidden="true">
+            <!-- Heart icon -->
+            <svg class="value-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M12 21s-1-1-2-2c-3-3-5-5-5-7a5 5 0 0 1 10 0 5 5 0 0 1 10 0c0 2-2 4-5 7-1 1-2 2-2 2z" fill="none" stroke="black" stroke-width="2"/>
+              <path d="M12 21c-1 0-2-2-2-2-3-3-5-5-5-7a5 5 0 0 1 10 0 5 5 0 0 1 10 0c0 2-2 4-5 7-1 1-2 2-2 2z" fill="none"/>
+            </svg>
+          </div>
+          <div id="heritage-title" class="value-title">Heritage</div>
+          <p class="value-text">We honor traditional craftsmanship while embracing contemporary design, creating pieces that bridge cultures and generations.</p>
+        </div>
+
+        <div class="value-box" role="region" aria-labelledby="individuality-title" tabindex="0">
+          <div class="value-icon-wrapper" aria-hidden="true">
+            <!-- User Icon -->
+            <svg class="value-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2">
+              <circle cx="12" cy="7" r="4"/>
+              <path d="M5.5 21a7 7 0 0 1 13 0"/>
+            </svg>
+          </div>
+          <div id="individuality-title" class="value-title">Individuality</div>
+          <p class="value-text">We believe every client is unique, and our custom tailoring services ensure each piece reflects your personal style and preferences.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Crafting Process Section -->
+    <section class="crafting-section" aria-labelledby="crafting-section-title">
+      <h2 id="crafting-section-title">Our Crafting Process</h2>
+      <p class="description">From initial consultation to final fitting, every step is designed to ensure your complete satisfaction.</p>
+      <div class="steps-container">
+        <div class="step-box" role="region" aria-labelledby="step1-title" tabindex="0">
+          <div class="step-number" aria-label="Step 1">1</div>
+          <div id="step1-title" class="step-title">Consultation</div>
+          <p class="step-text">We discuss your vision, style preferences, and specific requirements.</p>
+        </div>
+        <div class="step-box" role="region" aria-labelledby="step2-title" tabindex="0">
+          <div class="step-number" aria-label="Step 2">2</div>
+          <div id="step2-title" class="step-title">Design</div>
+          <p class="step-text">Our designers create detailed sketches and select the perfect materials.</p>
+        </div>
+        <div class="step-box" role="region" aria-labelledby="step3-title" tabindex="0">
+          <div class="step-number" aria-label="Step 3">3</div>
+          <div id="step3-title" class="step-title">Tailoring</div>
+          <p class="step-text">Expert craftsmen bring the design to life with precision and care.</p>
+        </div>
+        <div class="step-box" role="region" aria-labelledby="step4-title" tabindex="0">
+          <div class="step-number" aria-label="Step 4">4</div>
+          <div id="step4-title" class="step-title">Delivery</div>
+          <p class="step-text">Final fitting and delivery of your perfectly crafted piece.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+  <div class="footer-main">
+    <div class="footer-col footer-brand">
+      <img src="logo.png" alt="ISO Collection Logo" class="footer-logo" />
+      <p>Premium fashion and tailoring services. Crafting excellence in every stitch.</p>
+    </div>
+    <div class="footer-col footer-contact">
+      <h4>Contact</h4>
+      <div class="contact-item">
+        <i class="fab fa-whatsapp"></i>
+        <span>WhatsApp:</span>
+        <a href="https://wa.me/32465965642" target="_blank">+32 465 96 56 42</a>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-envelope"></i>
+        <span>Email:</span>
+        <a href="mailto:munezeroisaac98@gmail.com">munezeroisaac98@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-col footer-social">
+      <h4>Follow Us</h4>
+      <div class="contact-item">
+        <i class="fab fa-instagram"></i>
+        <span>Instagram:</span>
+        <a href="https://instagram.com/iso_tailor" target="_blank">@iso_tailor</a>
+      </div>
+      <div class="contact-item">
+        <i class="fab fa-tiktok"></i>
+        <span>TikTok:</span>
+        <a href="https://tiktok.com/@isotailor1"target="_blank">@isotailor1</a>
+      </div>
+      <div class="contact-item">
+        <i class="fab fa-facebook"></i>
+        <span>Facebook:</span>
+        <a href="https://www.facebook.com/profile.php?id=100006718608874" target="_blank">@Munezero Isaac</a>
+      </div>
+    </div>
+  </div>
+  <hr />
+  <div class="footer-bottom">
+    <p>&copy; 2025 ISO Collection. All rights reserved.</p>
+  </div>
+</footer>
+<script>
+  const hamburger = document.querySelector('.hamburger');
+  const navLinks = document.querySelector('.nav-links');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+  });
+</script>
+</body>
+</html>
+
